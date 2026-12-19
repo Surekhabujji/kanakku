@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
+import Payments from './Payments.jsx';
 
 const emptyForm = { name: '', role: '', monthlySalary: '', paidLeavesPerMonth: 2, phone: '' };
 
@@ -7,6 +8,7 @@ function Helpers() {
   const [helpers, setHelpers] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
+  const [openId, setOpenId] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -87,17 +89,23 @@ function Helpers() {
       {loading && <p>Loading...</p>}
       {!loading && helpers.length === 0 && <p>No helpers yet. Add your first one above.</p>}
       {helpers.map((h) => (
-        <div className="card row" key={h._id}>
-          <div>
-            <strong>{h.name}</strong> ({h.role})
-            <br />
-            Salary: ₹{h.monthlySalary} | Paid leaves: {h.paidLeavesPerMonth}
-            {h.phone && <> | Phone: {h.phone}</>}
+        <div className="card" key={h._id}>
+          <div className="row-inner">
+            <div>
+              <strong>{h.name}</strong> ({h.role})
+              <br />
+              Salary: ₹{h.monthlySalary} | Paid leaves: {h.paidLeavesPerMonth}
+              {h.phone && <> | Phone: {h.phone}</>}
+            </div>
+            <div>
+              <button onClick={() => setOpenId(openId === h._id ? null : h._id)}>
+                {openId === h._id ? 'Hide payments' : 'Payments'}
+              </button>
+              <button onClick={() => startEdit(h)}>Edit</button>
+              <button className="danger" onClick={() => handleDelete(h._id)}>Delete</button>
+            </div>
           </div>
-          <div>
-            <button onClick={() => startEdit(h)}>Edit</button>
-            <button className="danger" onClick={() => handleDelete(h._id)}>Delete</button>
-          </div>
+          {openId === h._id && <Payments helperId={h._id} />}
         </div>
       ))}
     </div>

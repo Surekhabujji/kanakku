@@ -208,3 +208,40 @@ Code0 gave useful ideas, but I could not trust every point. Reading my own
 code showed me that three of the five points were wrong or did not apply.
 
 ![Code0 review](docs/screenshots/code0-activity3-review.png)
+
+## Task: Payment records
+
+**Why I built it:**
+The main problem Kanakku solves is the argument "I already paid you" and "you
+did not pay me". The app could not save payments, so I added them.
+
+**What I made:**
+- `models/Payment.js` saves the amount, date, method (cash, UPI or bank) and
+  a note. Each payment belongs to one owner and one helper.
+- `controllers/paymentController.js` has the code to list, add and delete
+  payments.
+- `routes/paymentRoutes.js` connects the web addresses. All of them need
+  login.
+- `pages/Payments.jsx` is the panel that opens under each helper. It shows
+  the list of payments and the total paid.
+
+**Checks I added:**
+- The amount must be more than 0.
+- The method must be cash, UPI or bank.
+- Before saving a payment, the app checks that the helper belongs to the
+  person who is logged in. So nobody can add payments to someone else's
+  helper.
+
+**How I tested it:**
+First I tested the address with PowerShell. Then I tested it in the browser.
+
+
+**What is still missing:**
+The total counts all payments, not one month. The helper cannot confirm a
+payment yet, so right now the record is only written by the owner.
+
+**AI help:**
+An AI assistant helped me write this code. I tested each part myself and I
+can explain how it works.
+
+![Payments panel](docs/screenshots/payments-page.png)

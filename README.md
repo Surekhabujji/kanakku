@@ -20,6 +20,8 @@ this record.
 - Delete a helper
 - Every user sees only their own helpers
 - Clear error messages for wrong input, wrong password and expired login
+- Record salary payments for each helper (amount, date, cash/UPI/bank, note)
+- See the list of payments and the total paid, so there is a clear record
 
 ## What I plan to build next (not done yet)
 
@@ -27,6 +29,13 @@ this record.
 - Advance money records
 - A monthly salary statement that works out the salary after leaves and
   advances
+- Helper confirmation. Right now only the owner writes the records. A later
+  version would let the helper confirm each payment, so the record is proof
+  both sides agree on.
+- Daily attendance (present, absent, half day)
+- A monthly salary statement that works out the salary after leaves and
+  advances, minus what was already paid, so it is clear what is left
+- Payments grouped by month
 
 ## Technologies used
 
@@ -77,7 +86,9 @@ message.
 | PUT | /api/helpers/:id | Edit a helper | Yes |
 | DELETE | /api/helpers/:id | Delete a helper | Yes |
 | GET | /api/health | Check the server is running | No |
-
+| GET | /api/payments?helperId=... | List payments of a helper | Yes |
+| POST | /api/payments | Add a payment | Yes |
+| DELETE | /api/payments/:id | Delete a payment | Yes |
 ## How to set it up
 
 You need Node.js (LTS version), Git, and a MongoDB database (a free MongoDB
@@ -138,6 +149,10 @@ The backend runs on http://localhost:5000.
 
 ![User in database](docs/screenshots/register-user-in-database.png)
 
+**Payments for a helper**
+
+![Payments](docs/screenshots/payments-page.png)
+
 ## How I used AI while building this
 
 I used **Code0** (the VS Code extension) to understand my code, plan features
@@ -156,3 +171,28 @@ The full log, with screenshots, is in [NOTES.md](NOTES.md).
    create. I compared it with my own plan and did not approve it, because
    I had already written the User model, and it used the field name
    "username" while my model uses "name". I kept my own structure with a
+
+   ## How I tested it
+
+I tested the main steps by hand:
+- Register a new user, then register with the same email (shows an error)
+- Log in with the right and the wrong password
+- Add, edit and delete a helper
+- Add and delete salary payments, and check that the total changes
+- Check in MongoDB Atlas that the password is saved as a hash
+
+I have not written automated tests yet.
+
+## Known limitations
+
+- Attendance, advances and the salary statement are not built yet.
+- No automated tests yet, only manual testing.
+- The login token is kept in the browser's localStorage. A more secure way
+  would be a cookie.
+- There is no limit on how many requests one person can send.
+- There is no password reset or email check.
+- Helpers do not log in. Only the family member who owns the account can.
+- The backend address is written in client/src/api.js, so it must be changed
+  before putting the app online.
+- "Total paid" adds up all payments ever made. It is not split by month yet.
+- Payments are written by the owner only. The helper cannot confirm them yet.
