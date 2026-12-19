@@ -81,3 +81,5 @@ approving would have made the same file again. I kept my own plan and used
 Code0's plan to double check my ideas.
 
 ![Code0 plan](docs/screenshots/code0_activity2(1).png)
+![Code0 plan](docs/screenshots/code0_activity2(2).png)
+![Code0 plan](docs/screenshots/code0_activity2(3).png)
