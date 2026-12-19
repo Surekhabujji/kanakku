@@ -166,3 +166,45 @@ I used an AI assistant to help write this code. I read each part and tested
 it myself so I can explain it.
 
 ![User saved in the database](docs/screenshots/register-user-in-database.png)
+
+
+
+## Activity 3: Asking Code0 to review my helper code
+
+**What I asked Code0:**
+I asked it to review helperController.js and authMiddleware.js and list any
+bugs, security problems or missing checks. I told it not to change any files.
+
+**What Code0 said:**
+It gave five points:
+1. Create, update and delete do not check the input.
+2. The routes do not clearly check that the user is logged in.
+3. JWT_SECRET is not checked.
+4. Only two token errors are handled.
+5. There is no check for a disabled user.
+
+**What I checked myself:**
+I read my own code and checked each point.
+- Point 1 was mostly wrong. My Helper model already has rules (name, role and
+  salary are required, and salary cannot be below 0). Update also runs these
+  rules. Delete only uses an id from the address, so it has no body to check.
+- Point 2 was wrong. `router.use(protect)` protects every helper route.
+- Point 3 was right, but small. I fixed it (see below).
+- Point 4 is only a weak point. Both token errors already give a 401 reply.
+- Point 5 does not apply, because my User model has no "active" field.
+
+**What I changed:**
+In server.js, I added a check at the start. If JWT_SECRET or MONGO_URI is
+missing in the .env file, the server stops and prints a clear message. I
+tested it by taking out the JWT_SECRET line for a moment.
+
+**What Code0 missed:**
+It did not mention that there is no limit on how many requests one person can
+send. It also did not mention that the login token is stored in the browser's
+localStorage. I wrote both in the known limitations in the README.
+
+**What I learned:**
+Code0 gave useful ideas, but I could not trust every point. Reading my own
+code showed me that three of the five points were wrong or did not apply.
+
+![Code0 review](docs/screenshots/code0-activity3-review.png)

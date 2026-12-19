@@ -1,4 +1,10 @@
 require('dotenv').config();
+
+if (!process.env.JWT_SECRET || !process.env.MONGO_URI) {
+  console.error('Missing JWT_SECRET or MONGO_URI in the .env file');
+  process.exit(1);
+}
+
 const app = require('./app');
 const connectDB = require('./config/db');
 
