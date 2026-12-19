@@ -39,3 +39,45 @@ order of operations.
 Code0 first pointed at my whole user folder instead of the project. I fixed
 this by adding the Kanakku repository directly. I also had to connect
 OpenRouter before the chat would work.
+
+
+
+
+## Activity 2: Planning login and register
+
+**What I asked Code0:**
+I asked Code0 to make a plan for adding login and register to my app. I told
+it to use Mongoose and bcryptjs. I also asked it to list the files it would
+create and what each file does.
+
+**What Code0 did:**
+First it looked at my package.json file. It saw that bcryptjs, jsonwebtoken
+and mongoose were already installed. Then it wrote a plan. The plan has three
+tasks:
+1. Make a User model.
+2. Make the register and login routes.
+3. Connect the routes to app.js.
+
+It did not get it right the first time. It showed an error, and it was told
+that its plan was missing some parts. It fixed these and sent the plan again.
+
+**How it is different from my plan:**
+I had planned these files: a User model, a controller, a file that checks the
+login token, a routes file, and a small change in app.js. Code0's plan was
+different in three ways:
+- It had no controller. It put the logic inside the routes file. I want to
+  keep them in separate files so the code stays clean.
+- It left out the file that checks the login token. I need it later to keep
+  some pages private.
+- It used the name "username", but my User model uses "name".
+
+**One thing I did not trust:**
+The plan said "run npm test and it should pass". But I have not written any
+tests yet, so that would not work. I will write my own tests later.
+
+**What I decided:**
+I did not approve the plan. I had already written the User model myself, and
+approving would have made the same file again. I kept my own plan and used
+Code0's plan to double check my ideas.
+
+![Code0 plan](docs/screenshots/code0_activity2(1).png)
