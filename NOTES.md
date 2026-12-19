@@ -83,3 +83,86 @@ Code0's plan to double check my ideas.
 ![Code0 plan](docs/screenshots/code0_activity2(1).png)
 ![Code0 plan](docs/screenshots/code0_activity2(2).png)
 ![Code0 plan](docs/screenshots/code0_activity2(3).png)
+
+
+## Task: Register a new user
+
+**What I built:**
+I built the register feature. It has three files:
+- `models/User.js` describes a user (name, email, password).
+- `controllers/authController.js` has the register code.
+- `routes/authRoutes.js` connects the address `/api/auth/register` to that
+  code. I connected it in `app.js`.
+
+**How it works:**
+1. The user sends a name, email and password.
+2. The app checks that all three are there.
+3. The app checks that the email is not already used.
+4. The password is scrambled (hashed) with bcrypt, so the real password is
+   never saved.
+5. The user is saved in MongoDB.
+6. The app sends back the user's id, name, email and a login token. It does
+   not send the password.
+
+**A problem I had and fixed:**
+When I started the server, it crashed with "Cannot find module
+'../models/User'". I read the error and saw that the file `User.js` was
+missing from the models folder. I created it, and the server started fine.
+
+**How I tested it:**
+I sent a register request with PowerShell. It worked and gave back the user.
+I sent the same email again, and the app said "This email is already
+registered". Then I looked in MongoDB Atlas. The user was saved, and the
+password was a long scrambled text, not the real password.
+
+**What I learned:**
+- A token is like a ticket that shows the user is logged in.
+- Hashing means the real password is never stored.
+- Errors go to the error handler with `next(err)`, so the user gets a clear
+  message.
+
+**AI help:**
+I used an AI assistant to help write this code. I read each part and tested
+it myself so I can explain it.
+
+![User saved in the database](docs/screenshots/register-user-in-database.png)## Task: Register a new user
+
+**What I built:**
+I built the register feature. It has three files:
+- `models/User.js` describes a user (name, email, password).
+- `controllers/authController.js` has the register code.
+- `routes/authRoutes.js` connects the address `/api/auth/register` to that
+  code. I connected it in `app.js`.
+
+**How it works:**
+1. The user sends a name, email and password.
+2. The app checks that all three are there.
+3. The app checks that the email is not already used.
+4. The password is scrambled (hashed) with bcrypt, so the real password is
+   never saved.
+5. The user is saved in MongoDB.
+6. The app sends back the user's id, name, email and a login token. It does
+   not send the password.
+
+**A problem I had and fixed:**
+When I started the server, it crashed with "Cannot find module
+'../models/User'". I read the error and saw that the file `User.js` was
+missing from the models folder. I created it, and the server started fine.
+
+**How I tested it:**
+I sent a register request with PowerShell. It worked and gave back the user.
+I sent the same email again, and the app said "This email is already
+registered". Then I looked in MongoDB Atlas. The user was saved, and the
+password was a long scrambled text, not the real password.
+
+**What I learned:**
+- A token is like a ticket that shows the user is logged in.
+- Hashing means the real password is never stored.
+- Errors go to the error handler with `next(err)`, so the user gets a clear
+  message.
+
+**AI help:**
+I used an AI assistant to help write this code. I read each part and tested
+it myself so I can explain it.
+
+![User saved in the database](docs/screenshots/register-user-in-database.png)
